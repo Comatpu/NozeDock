@@ -6510,6 +6510,7 @@ function showMolecule(index) {
 function showRecordingWork(complete) {
   resetResult();
   const work = document.createElement("video");
+  work.preload = "none";
   work.muted = true; work.playsInline = true;
   work.src = "media/NozeDock-AdK-recording-workflow.mp4";
   work.setAttribute("aria-label","NozeDock switches to a mesh and records the pocket");
@@ -6569,6 +6570,7 @@ function showResult(i, manual = false) {
     showMolecule(i);
   } else {
     const video = document.createElement("video");
+    video.preload = "none";
     const film = i === 3;
     result.dataset.kind = film ? "film" : "dock";
     video.src = film ? "media/NozeDock-AdK-active-site-preview.mp4" : "media/NozeDock-AdK-batch-docking.mp4";
