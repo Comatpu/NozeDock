@@ -1,5 +1,7 @@
 # NozeDock
 
+**[Visit the official NozeDock homepage](https://comatpu.github.io/NozeDock/)**
+
 NozeDock is a Windows desktop tool for molecular docking and structure visualization, with MCP tools for AI-assisted workflows.
 
 **Program users: download only `NozeDock.exe` from the [latest release](https://github.com/Comatpu/NozeDock/releases/latest).**
