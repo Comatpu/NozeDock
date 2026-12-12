@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f353c">
 <title>NozeDock</title>
 <meta name="description" content="Molecular viewer and docking software for structural biology.">
 <meta property="og:type" content="website">
@@ -225,19 +226,21 @@ header{background:#2f353c;color:#fff}
 .floating-header .brand{gap:7px}
 .floating-header .brand-icon{display:grid;place-items:center;width:25px;height:25px}
 .floating-header .brand-icon img{width:25px;height:25px;object-fit:contain}
-.brand-name{font-weight:440;letter-spacing:-.5px}
+.brand-name{font-weight:440;letter-spacing:-.5px;white-space:nowrap}
 .brand-name strong{font-weight:750}
-.nav-actions{display:flex;align-items:center;gap:clamp(12px,2vw,23px)}
-.github-link{font-size:.875rem;font-weight:580}
+.nav-actions{display:flex;align-items:center;gap:clamp(12px,2vw,23px);flex:none}
+.github-link{font-size:.875rem;font-weight:580;white-space:nowrap}
 .github-link:hover{text-decoration:underline;text-underline-offset:4px}
-.nav-actions a{display:inline-flex;align-items:center;gap:7px}
+.nav-actions a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .nav-actions .windows-icon{display:inline-grid;grid-template-columns:repeat(2,6px);grid-template-rows:repeat(2,6px);gap:2px}
 .nav-actions .windows-icon i{display:block;background:currentColor}
 .github-link svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:420px){
-  .floating-header nav{padding-inline:8px;gap:8px}
-  .floating-header .nav-actions{gap:9px}
-  .floating-header .nav-download{padding-inline:8px}
+@media(max-width:520px){
+  .floating-header nav{padding-inline:10px;gap:8px;min-height:48px}
+  .floating-header .brand{font-size:1.05rem;gap:6px;white-space:nowrap}
+  .floating-header .brand-version{display:none}
+  .floating-header .nav-actions{gap:10px}
+  .floating-header .nav-download{min-height:34px;padding:0 11px;font-size:.82rem}
 }
 .hero-media::after{display:none}
 @media(min-width:801px){
@@ -670,8 +673,8 @@ main,.prompt-scene,#features,.stage-frame .feature-index{background-color:#29282
 /* Narrow-screen fit retains the original five scene labels. */
 @media(max-width:440px){#features .feature-index{column-gap:4px}#features .feature-index a{font-size:10.5px;padding-inline:2px}}
 /* Release information is scoped; approved promotional scenes stay unchanged. */
-/* Keep the page canvas light outside the dark promotional scenes. */
-html,body{background:var(--paper)}
+/* Match page overscroll backdrop to dark lower scenes so mobile bounce shows no white strip. */
+html,body{background:#292827}
 @media(max-width:620px){html,body{overscroll-behavior-y:none}}
 
 /* Fit the sticky feature stage to the visible viewport on compact screens. */
@@ -703,17 +706,18 @@ html,body{background:var(--paper)}
   #features .stage-frame {
     display:grid;
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-content:center;
     align-items:stretch;
-    gap:clamp(8px,1.8dvh,14px);
-    padding-top:max(clamp(12px,2.5dvh,22px),env(safe-area-inset-top));
-    padding-bottom:max(12px,env(safe-area-inset-bottom));
+    gap:clamp(20px,3.4dvh,28px);
+    padding-top:max(clamp(16px,3dvh,24px),env(safe-area-inset-top));
+    padding-bottom:max(16px,env(safe-area-inset-bottom));
   }
   #features .feature-index { margin:0; }
   #features .feature-list {
-    grid-template-rows:minmax(0,min(46dvh,clamp(13.5rem,72vw,21rem))) auto;
-    align-content:center;
-    row-gap:clamp(20px,3.6dvh,26px);
+    grid-template-rows:min(44dvh,clamp(13.5rem,68vw,20rem)) auto;
+    align-content:start;
+    row-gap:clamp(18px,3dvh,24px);
   }
   #features .story-demo { width:min(88%,380px); margin-inline:auto; }
   #features .workflow .workflow-copy { width:min(88%,380px); margin-inline:auto; }
@@ -1121,11 +1125,37 @@ function showMolecule(index) {
   }
 }
 
+const preloadedClips = new Map();
+function preloadClip(src) {
+  if (!src || preloadedClips.has(src)) return;
+  const v = document.createElement("video");
+  v.preload = "auto";
+  v.muted = true;
+  v.playsInline = true;
+  v.src = src;
+  v.load();
+  preloadedClips.set(src, v);
+}
+function revealWhenReady(video) {
+  let shown = false;
+  const show = () => {
+    if (shown || video.parentNode !== result) return;
+    shown = true;
+    shell.inert = true;
+    result.setAttribute("data-visible", "");
+  };
+  if (video.readyState >= 2) { show(); return; }
+  video.addEventListener("loadeddata", show, {once:true});
+  video.addEventListener("playing", show, {once:true});
+  video.addEventListener("canplay", show, {once:true});
+  schedule(show, 1200);
+}
+
 function showRecordingWork(complete) {
   resetResult();
   const work = document.createElement("video");
-  work.preload = "none";
-  work.muted = true; work.playsInline = true;
+  work.preload = "auto";
+  work.muted = true; work.playsInline = true; work.controls = false;
   work.src = "media/NozeDock-AdK-recording-workflow.mp4";
   work.setAttribute("aria-label","NozeDock switches to a mesh and records the pocket");
   const queue = line("div","capture-preview","");
@@ -1160,7 +1190,7 @@ function showRecordingWork(complete) {
   work.addEventListener("playbackblocked", backToChat, {once:true});
   result.dataset.kind = "recording";
   result.append(work,queue);
-  shell.inert = true; result.setAttribute("data-visible","");
+  revealWhenReady(work);
   playMedia(work);
 }
 
@@ -1182,49 +1212,52 @@ function showResult(i, manual = false) {
   resetResult();
   if (stills[i]) {
     showMolecule(i);
-  } else {
-    const video = document.createElement("video");
-    video.preload = "none";
-    const film = i === 3;
-    result.dataset.kind = film ? "film" : "dock";
-    video.src = film ? "media/NozeDock-AdK-active-site-preview.mp4" : "media/NozeDock-AdK-batch-docking.mp4";
-    video.setAttribute("aria-label", film ? "Spiral around the long axis of the AdK pocket" : "AdK batch docking, progress and results, followed by a rotation around the highlighted 2ECK–ADP contacts");
-    video.muted = true; video.playsInline = true; video.controls = false;
-    video.loop = film && reducedMotion.matches;
-    const owner = active;
-    let finished = false;
-    function finishVideo() {
-      if (finished || reducedMotion.matches || video.parentNode !== result || owner !== active) return;
-      finished = true;
-      if (owner !== i) schedule(() => showTurn(owner), 450);
-      else advanceAfterReading(i, film ? 0 : 1600);
-    }
-    if (film && !manual && !reducedMotion.matches) {
-      video.addEventListener("timeupdate", () => {
-        if (video.currentTime >= video.duration / 2) finishVideo();
-      });
-    }
-    for (const event of ["ended","error","playbackblocked"]) video.addEventListener(event, finishVideo);
-    video.tabIndex = 0;
-    video.title = "Play or pause";
-    const togglePlayback = () => {
-      if (!video.paused) video.pause();
-      else playMedia(video);
-    };
-    video.addEventListener("click",togglePlayback);
-    video.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();togglePlayback();}});
-    if (!film && reducedMotion.matches && !manual) {
-      const image = new Image();
-      image.src = "media/NozeDock-AdK-batch-setup.webp";
-      image.alt = "2ECK–ADP pose with 15 contact residues highlighted. Gly14, Asp84, Arg88, Arg123, Arg156 and Arg167 have hydrogen-bond or cation–π contacts.";
-      result.append(image);
-    } else {
-      result.append(video);
-      if (manual || !storyPaused) playMedia(video);
-    }
+    shell.inert = true;
+    result.setAttribute("data-visible","");
+    return;
   }
-  shell.inert = true;
-  result.setAttribute("data-visible","");
+  const video = document.createElement("video");
+  video.preload = "auto";
+  const film = i === 3;
+  result.dataset.kind = film ? "film" : "dock";
+  video.src = film ? "media/NozeDock-AdK-active-site-preview.mp4" : "media/NozeDock-AdK-batch-docking.mp4";
+  video.setAttribute("aria-label", film ? "Spiral around the long axis of the AdK pocket" : "AdK batch docking, progress and results, followed by a rotation around the highlighted 2ECK–ADP contacts");
+  video.muted = true; video.playsInline = true; video.controls = false;
+  video.loop = film && reducedMotion.matches;
+  const owner = active;
+  let finished = false;
+  function finishVideo() {
+    if (finished || reducedMotion.matches || video.parentNode !== result || owner !== active) return;
+    finished = true;
+    if (owner !== i) schedule(() => showTurn(owner), 450);
+    else advanceAfterReading(i, film ? 0 : 1600);
+  }
+  if (film && !manual && !reducedMotion.matches) {
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= video.duration / 2) finishVideo();
+    });
+  }
+  for (const event of ["ended","error","playbackblocked"]) video.addEventListener(event, finishVideo);
+  video.tabIndex = 0;
+  video.title = "Play or pause";
+  const togglePlayback = () => {
+    if (!video.paused) video.pause();
+    else playMedia(video);
+  };
+  video.addEventListener("click",togglePlayback);
+  video.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();togglePlayback();}});
+  if (!film && reducedMotion.matches && !manual) {
+    const image = new Image();
+    image.src = "media/NozeDock-AdK-batch-setup.webp";
+    image.alt = "2ECK–ADP pose with 15 contact residues highlighted. Gly14, Asp84, Arg88, Arg123, Arg156 and Arg167 have hydrogen-bond or cation–π contacts.";
+    result.append(image);
+    shell.inert = true;
+    result.setAttribute("data-visible","");
+  } else {
+    result.append(video);
+    revealWhenReady(video);
+    if (manual || !storyPaused) playMedia(video);
+  }
 }
 function tail() { log.scrollTop = log.scrollHeight; }
 const idleDelay = 3000;
@@ -1344,6 +1377,12 @@ function showTurn(i, continuing = false) {
     }
   });
   if (!continuing) tail();
+  if (i === 3) {
+    preloadClip("media/NozeDock-AdK-recording-workflow.mp4");
+    preloadClip("media/NozeDock-AdK-active-site-preview.mp4");
+  } else if (i === 4) {
+    preloadClip("media/NozeDock-AdK-batch-docking.mp4");
+  }
   if (quiet) {
     if (i === 1 || i === 2 || i === 4) showResult(i);
     return;
