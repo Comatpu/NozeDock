@@ -242,7 +242,7 @@ header{background:#2f353c;color:#fff}
 .hero-media::after{display:none}
 @media(min-width:801px){
   .hero-media{inset:0;mask-image:none}
-  .hero-media video{position:absolute;left:75%;top:50%;width:min(118svh,78vw);height:auto;aspect-ratio:1;object-fit:contain;object-position:center;transform:translate(-50%,-50%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.12) 18%,rgba(0,0,0,.55) 35%,#000 57%)}
+  .hero-media video{position:absolute;left:75%;top:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;object-position:center;transform:translateX(-50%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.12) 18%,rgba(0,0,0,.55) 35%,#000 57%)}
 }
 @media(prefers-reduced-motion:reduce){.floating-header{transition:none}}
 .brand-dock{font-weight:400}.brand-version{font-size:13px;font-weight:450;letter-spacing:0;margin-left:3px}
@@ -404,7 +404,8 @@ main{background:#20262d}
 .prompt-scene{position:relative;margin-top:calc(-1 * clamp(26px,5vw,80px));padding:clamp(150px,27svh,320px) 16px clamp(65px,11svh,145px);background:#20262d;border-radius:clamp(26px,5vw,80px) clamp(26px,5vw,80px) 0 0;isolation:isolate}
 .hero-media{mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
 .prompt-inner{height:clamp(550px,77svh,800px)}
-#features{height:500svh}
+#features{height:auto;min-height:100svh}
+.scroll-stop{top:0!important}
 .stage-frame{align-content:start;padding-top:clamp(70px,10svh,100px)}
 .chat-shell{font-family:Geist,system-ui,sans-serif;background:#22272d;border:1px solid #424950;border-radius:20px}
 .chat-head{padding:13px 18px;background:#262c32}
@@ -425,7 +426,7 @@ main{background:#20262d}
 @media(max-width:1000px){.stage-frame{align-content:center}#features .workflow h2{font-size:clamp(1.55rem,3.5vw,2.65rem)}}
 @media(max-width:620px){.stage-frame{justify-content:center;padding-block:55px 10px}.workflow-demo .chat-shell{max-height:53svh}.workflow-demo .example-video,.workflow-demo .pose-preview,#features .example-view .view{height:clamp(65px,13svh,130px)}}
 .hero{min-height:calc(100svh + clamp(90px,17svh,190px));padding-bottom:calc(clamp(48px,9vh,100px) + clamp(90px,17svh,190px))}
-@media(max-width:800px){.hero{padding-bottom:calc(clamp(240px,46svh,390px) + 90px)}.hero-media{bottom:90px}}
+@media(max-width:800px){.hero{min-height:100svh;justify-content:center;padding-top:clamp(56px,10vh,96px);padding-bottom:clamp(56px,10vh,96px)}.hero-media{inset:0;height:auto;bottom:0}.hero-media::after{content:none}.hero-media video{position:absolute;left:68%;top:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;object-position:center;transform:translateX(-50%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.48) 42%,#000 68%);-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.48) 42%,#000 68%)}}
 .prompt-inner{display:grid;height:auto;min-height:clamp(560px,78svh,890px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;align-content:center;align-items:center;justify-items:center;gap:clamp(36px,6svh,70px) clamp(12px,2vw,32px);padding:36px clamp(4px,2.3vw,38px)}
 .prompt-cloud{display:contents}
 .prompt-inner h2{grid-area:2 / 1 / 3 / -1;max-width:100%;font-size:clamp(2.5rem,5.65vw,6.1rem);line-height:1.04}
@@ -570,7 +571,7 @@ main,.prompt-scene,#features,.stage-frame .feature-index{background-color:#29282
 .story-turn:has(>.question[hidden]){display:none}
 #features[data-playback-paused] .story-demo *{animation-play-state:paused!important}
 @media(max-width:1000px){
-  .feature-list{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .feature-list{grid-template-columns:minmax(0,1fr);row-gap:clamp(24px,3.8svh,36px)}
   #features .workflow{grid-area:2/1;align-self:start}
 }
 .story-demo {
@@ -621,7 +622,10 @@ main,.prompt-scene,#features,.stage-frame .feature-index{background-color:#29282
 .story-result[data-kind=dock] { background:#f5f5f5; }
 .story-turn .appeared { animation:turn-arrive .32s ease-out both; }
 @keyframes turn-arrive { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
-@media(max-width:1000px) { .story-demo{height:clamp(250px,38svh,420px);max-height:48svh} }
+@media(max-width:1000px) {
+  .story-demo{width:min(100%,540px);height:clamp(290px,48svh,420px);max-height:54svh}
+  #features .workflow .workflow-copy{width:min(100%,540px);margin-inline:auto}
+}
 @media(max-width:620px) { .story-demo{height:clamp(225px,36svh,370px);max-height:44svh}.story-shell{padding:9px 13px;grid-template-rows:26px minmax(0,1fr) auto}.story-turn{gap:5px}.workspace-attachment{min-height:48px}.story-composer{padding:7px 10px;min-height:36px} }
 @media(prefers-reduced-motion:reduce) { .story-demo *{animation:none!important;transition:none!important} }
 
@@ -672,7 +676,7 @@ html,body{background:var(--paper)}
 
 /* Fit the sticky feature stage to the visible viewport on compact screens. */
 @media (max-width:620px), (max-width:1000px) and (max-height:650px) {
-  #features { height:500dvh; }
+  #features { height:auto; min-height:100dvh; }
   #features .stage-frame {
     height:100dvh;
     min-height:0;
@@ -682,12 +686,13 @@ html,body{background:var(--paper)}
   #features .feature-list {
     align-self:stretch;
     min-height:0;
-    grid-template-rows:minmax(0,min(58dvh,380px)) auto;
+    grid-template-rows:minmax(0,min(48dvh,310px)) auto;
     align-content:center;
     align-items:stretch;
-    row-gap:clamp(8px,1.8dvh,14px);
+    row-gap:clamp(20px,3.6dvh,28px);
   }
-  #features .story-demo { height:100%; min-height:0; max-height:none; }
+  #features .story-demo { width:min(88%,440px); height:100%; min-height:0; max-height:none; margin-inline:auto; }
+  #features .workflow .workflow-copy { width:min(88%,440px); margin-inline:auto; }
   #features .workflow h2 {
     font-size:clamp(1.5rem,4.6vw,2.25rem);
     margin-bottom:clamp(5px,1dvh,8px);
@@ -706,9 +711,12 @@ html,body{background:var(--paper)}
   }
   #features .feature-index { margin:0; }
   #features .feature-list {
-    grid-template-rows:minmax(0,min(61dvh,clamp(16rem,86vw,28rem))) auto;
-    align-content:start;
+    grid-template-rows:minmax(0,min(46dvh,clamp(13.5rem,72vw,21rem))) auto;
+    align-content:center;
+    row-gap:clamp(20px,3.6dvh,26px);
   }
+  #features .story-demo { width:min(88%,380px); margin-inline:auto; }
+  #features .workflow .workflow-copy { width:min(88%,380px); margin-inline:auto; }
   body:has(#features[data-sticky-stage]) .floating-header {
     transform:translate(-50%,calc(-100% - 24px));
     visibility:hidden;
@@ -798,14 +806,50 @@ heroVideo.play().catch(error => console.warn("Background video playback was bloc
 
 <script>
 const header = document.getElementById("site-header");
+const brandLink = header.querySelector(".brand");
+if (brandLink) {
+  brandLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  });
+}
 let previousTop = Math.max(0, window.scrollY);
+let headerHideTimer = 0;
+let headerHovered = false;
+function scheduleHeaderHide(ms = 2400) {
+  clearTimeout(headerHideTimer);
+  if (headerHovered) return;
+  headerHideTimer = setTimeout(() => {
+    if (!headerHovered) header.dataset.hidden = "true";
+  }, ms);
+}
+function showHeaderTemporarily(ms = 2400) {
+  header.dataset.hidden = "false";
+  scheduleHeaderHide(ms);
+}
+header.addEventListener("mouseenter", () => { headerHovered = true; clearTimeout(headerHideTimer); });
+header.addEventListener("mouseleave", () => { headerHovered = false; scheduleHeaderHide(1600); });
+header.addEventListener("focusin", () => { headerHovered = true; clearTimeout(headerHideTimer); });
+header.addEventListener("focusout", () => { headerHovered = false; scheduleHeaderHide(1600); });
+window.addEventListener("mousemove", (e) => {
+  if (e.clientY <= 44 && header.dataset.hidden === "true") showHeaderTemporarily(2400);
+}, {passive:true});
 window.addEventListener("scroll", () => {
   const top = Math.max(0, window.scrollY);
-  if (top <= 16) header.dataset.hidden = "false";
-  else if (Math.abs(top - previousTop) < 6) return;
-  else header.dataset.hidden = String(top > previousTop);
+  if (top <= 16) {
+    showHeaderTemporarily(2400);
+  } else if (Math.abs(top - previousTop) < 6) {
+    return;
+  } else if (top > previousTop) {
+    clearTimeout(headerHideTimer);
+    header.dataset.hidden = "true";
+  } else {
+    showHeaderTemporarily(2400);
+  }
   previousTop = top;
 }, {passive:true});
+scheduleHeaderHide(2400);
 </script>
 <script>
 /* /*!
@@ -1157,7 +1201,10 @@ new IntersectionObserver(([entry]) => {
 }, {threshold:[0,.5]}).observe(story);
 document.addEventListener("visibilitychange", syncPlayback);
 featureLinks.forEach((link, index) => link.addEventListener("click", e => {
-  if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) enterScene(index);
+  if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    goToScene(index);
+  }
 }));
 function stagePinned() {
   const bounds = track.getBoundingClientRect();
@@ -1174,8 +1221,11 @@ function advanceAfterReading(index, delay) {
     if (delay > 0) schedule(tick, 250);
     else {
       const next = (index + 1) % featureSections.length;
-      if (stagePinned()) goToScene(next);
-      else enterScene(next);
+      selectedTab = next;
+      if (active >= 0) {
+        scrollIndex = next;
+        enterScene(next);
+      }
     }
   }
   schedule(tick, Math.min(250, delay));
@@ -1258,12 +1308,24 @@ function placeMarker() {
   indexNav.style.setProperty("--marker-h", (horizontal ? 2 : item.height) + "px");
 }
 new ResizeObserver(placeMarker).observe(indexNav);
+let selectedTab = Math.max(0, featureLinks.findIndex(l => l.hash === location.hash));
 let scrollIndex = -1;
 function goToScene(index) {
-  document.querySelector(featureLinks[index].hash).scrollIntoView({behavior:"instant",block:"start"});
-  updateScrollScenes();
+  selectedTab = index;
+  scrollIndex = index;
   enterScene(index);
+  if (history.replaceState) history.replaceState(null, "", featureLinks[index].hash);
 }
+window.addEventListener("hashchange", () => {
+  const idx = featureLinks.findIndex(l => l.hash === location.hash);
+  if (idx >= 0) {
+    selectedTab = idx;
+    if (active >= 0) {
+      scrollIndex = idx;
+      enterScene(idx);
+    }
+  }
+});
 function updateScrollScenes() {
   const viewport = window.innerHeight;
   const revealBubbles = viewport - promptScene.getBoundingClientRect().top >= Math.min(viewport, promptScene.offsetHeight) * .5;
@@ -1278,8 +1340,8 @@ function updateScrollScenes() {
   promptScene.classList.toggle("bubbles-visible", revealBubbles);
   const bounds = track.getBoundingClientRect();
   track.toggleAttribute("data-sticky-stage", bounds.top <= 1 && bounds.bottom >= viewport - 1);
-  const next = bounds.top < viewport * .52 && bounds.bottom > 0
-    ? Math.min(featureSections.length - 1, Math.max(0, Math.floor((-bounds.top + 2) / (track.offsetHeight / featureSections.length)))) : -1;
+  const inView = bounds.top < viewport * .55 && bounds.bottom > viewport * .15;
+  const next = inView ? selectedTab : -1;
   if (next === scrollIndex) return;
   scrollIndex = next;
   enterScene(next);
@@ -1306,22 +1368,6 @@ function enterScene(next) {
   syncPlayback();
 }
 window.addEventListener("scroll", updateScrollScenes, {passive:true});
-let wheelDirection = 0;
-let wheelReset;
-track.addEventListener("wheel", event => {
-  if (event.target.closest(".nd-canvas")) return;
-  if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
-  const direction = Math.sign(event.deltaY);
-  if (active < 0 || (track.getBoundingClientRect().top > 1 && active === 0)) return;
-  const next = active + direction;
-  if (wheelDirection !== direction && (next < 0 || next >= featureSections.length)) return;
-  event.preventDefault();
-  clearTimeout(wheelReset);
-  wheelReset = setTimeout(() => { wheelDirection = 0; }, 150);
-  if (wheelDirection === direction) return;
-  wheelDirection = direction;
-  goToScene(next);
-}, {passive:false});
 window.addEventListener("resize", updateScrollScenes);
 updateScrollScenes();
 </script>
