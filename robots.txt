@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://comatpu.github.io/NozeDock/sitemap.xml
