@@ -649,6 +649,9 @@ main,.prompt-scene,#features,.stage-frame .feature-index{background-color:#29282
 /* Narrow-screen fit retains the original five scene labels. */
 @media(max-width:440px){#features .feature-index{column-gap:4px}#features .feature-index a{font-size:10.5px;padding-inline:2px}}
 /* Release information is scoped; approved promotional scenes stay unchanged. */
+/* Keep the page canvas light outside the dark promotional scenes. */
+html,body{background:var(--paper)}
+@media(max-width:620px){html,body{overscroll-behavior-y:none}}
 </style>
 </head>
 <body id="top">
@@ -1257,5 +1260,34 @@ track.addEventListener("wheel", event => {
 }, {passive:false});
 window.addEventListener("resize", updateScrollScenes);
 updateScrollScenes();
+</script>
+<script>
+// Warm lower videos only after the first screen has loaded and become idle.
+(() => {
+  const clips = [
+    "media/NozeDock-AdK-recording-workflow.mp4",
+    "media/NozeDock-AdK-active-site-preview.mp4",
+    "media/NozeDock-AdK-batch-docking.mp4"
+  ];
+  async function warmVideos() {
+    for (const url of clips) {
+      if (navigator.connection?.saveData) return;
+      try {
+        const response = await fetch(url, {credentials:"same-origin", cache:"force-cache", priority:"low"});
+        if (!response.ok) return;
+        if (response.body) {
+          const reader = response.body.getReader();
+          try { while (!(await reader.read()).done) {} }
+          finally { reader.releaseLock(); }
+        } else await response.arrayBuffer();
+      } catch { return; } // Playback can still load its own media if warming fails.
+    }
+  }
+  window.addEventListener("load", () => setTimeout(() => {
+    if (navigator.connection?.saveData) return;
+    if ("requestIdleCallback" in window) requestIdleCallback(warmVideos, {timeout:2500});
+    else warmVideos();
+  }, 1200), {once:true});
+})();
 </script>
 </body></html>
