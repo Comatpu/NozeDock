@@ -15,3 +15,5 @@ NozeDock is a Windows desktop tool for molecular docking and structure visualiza
 Windows 10/11 x64 is required.
 
 This repository hosts public release files and distribution information.
+
+See [LICENSE.md](LICENSE.md) for academic and non-commercial usage terms and third-party open-source notices.
